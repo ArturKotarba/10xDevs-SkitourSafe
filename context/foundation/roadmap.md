@@ -42,7 +42,7 @@ Narciarz turystyczny z 1–3 sezonami doświadczenia planuje wyjście wieczorem 
 | ID   | Change ID                       | Outcome (user can …)                                                                                       | Prerequisites | PRD refs                                                                                 | Status   |
 | ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------- | -------- |
 | F-01 | `domain-schema-and-rls`         | (foundation) minimalny schemat domenowy z RLS: profil narciarza, katalog tras, wpisy dziennika            | —             | `## Access Control`, FR-004, FR-005, FR-008                                               | done |
-| F-02 | `curated-route-catalogue`       | (foundation) katalog popularnych tras zaseedowany i gotowy do filtrowania                                  | F-01          | FR-007, `## Business Logic`, `## Non-Goals` (bez automatycznej analizy GIS)               | in-progress |
+| F-02 | `curated-route-catalogue`       | (foundation) katalog popularnych tras zaseedowany i gotowy do filtrowania                                  | F-01         | FR-007, `## Business Logic`, `## Non-Goals` (bez automatycznej analizy GIS)               | done |
 | S-01 | `skier-profile-and-conditions`  | zapisać profil narciarza i bieżące warunki w trwałym profilu powiązanym z kontem                           | F-01          | US-01, FR-004, FR-005, FR-001, FR-002                                                     | proposed |
 | S-02 | `disclaimer-and-confirmation`   | zaakceptować zastrzeżenie odpowiedzialności i potwierdzić podsumowanie warunków przed analizą              | S-01          | US-01, FR-006, FR-010, NFR (wyświetlenie wyniku niemożliwe przed akceptacją zastrzeżenia) | proposed |
 | S-03 | `deterministic-route-match`     | uruchomić analizę i zobaczyć trasę dopuszczoną przez twarde filtry albo alert NO-GO                        | S-02, F-02    | US-01, FR-007, NFR (rekomendacja w mniej niż 15 s od wysłania formularza)                 | proposed |
@@ -100,7 +100,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
   - Ile tras i z ilu regionów wystarczy, by katalog był wiarygodny dla pierwszych użytkowników? — Owner: user. Block: no.
   - Z jakiego źródła pochodzą dane tras (własne notatki, przewodniki, istniejące serwisy) i czy ich użycie jest dopuszczalne? — Owner: user. Block: no.
 - **Risk:** Treść katalogu jest niewidoczną, ale najdroższą częścią produktu — zbyt mały zestaw sprawi, że NO-GO pojawi się także w bezpiecznych warunkach; dlatego biegnie równolegle z formularzem, a nie po nim.
-- **Status:** in-progress
+- **Status:** done
 
 ## Slices
 
@@ -205,3 +205,4 @@ Empty on the very first milestone. Closure entries are appended here by the `REA
 Empty on first generation. `/10x-archive` appends an entry here — and flips that item's `Status` to `done` — when a change whose `Change ID` matches the item is archived. Do NOT pre-populate.
 
 - **F-01: (foundation) w bazie istnieją trzy tabele domenowe — profil narciarza, katalog tras i wpisy dziennika — z włączonym RLS i politykami ograniczającymi dostęp do danych właściciela.** — Archived 2026-11-08 → `context/archive/2026-11-07-domain-schema-and-rls/`. Lesson: —.
+- **F-02: (foundation) katalog tras zawiera ręcznie opracowany, wystarczający na start zestaw popularnych wyjść — każde z wymaganiami sprzętowymi (ABC), poziomem trudności i czasem przejścia — gotowy do filtrowania.** — Archived 2026-11-30 → `context/archive/2026-11-30-curated-route-catalogue/`. Lesson: —.

@@ -1,10 +1,10 @@
 ---
 change_id: curated-route-catalogue
 title: Seed the popular route catalogue
-status: impl_reviewed
+status: archived
 created: 2026-11-30
 updated: 2026-11-30
-archived_at: null
+archived_at: 2026-11-30T00:00:00Z
 ---
 
 ## Notes
