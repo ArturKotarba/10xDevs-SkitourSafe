@@ -145,8 +145,21 @@ That rewrites `src/types/database.types.ts`, which the Supabase client in
 rows with enum unions instead of `any`. The file must never be hand-edited —
 regenerate it whenever a migration changes the schema.
 
-Seed data is not configured yet, so `routes` is empty locally. Populating the
-catalogue is tracked separately (`curated-route-catalogue`).
+### Route catalogue seed
+
+The curated route catalogue is seeded from `supabase/seeds/route_catalogue.sql`
+(15-20 routes across the Western and High Tatras), wired up through `[db.seed]` in
+`supabase/config.toml`. Seed files run **after** all migrations:
+
+```bash
+npx supabase db reset            # recreate the database, apply migrations, then the seed
+npx supabase db reset --no-seed  # same, but leave `routes` empty
+```
+
+Editing the seed has no effect until the next `db reset` — the file is applied by
+the CLI, not read at runtime. The seed is not idempotent (`unique (name, region)`),
+so it is meant for a freshly recreated database, never a second run against a live
+one.
 
 ### Applying migrations to the hosted project
 
@@ -158,8 +171,32 @@ The hosted project ref is `omrqppuyoadtjwbybnol`. To link and push:
 
 ```bash
 npx supabase link --project-ref omrqppuyoadtjwbybnol
-npx supabase db push
+npx supabase db push --include-seed
 ```
+
+`--include-seed` is required: without it the hosted `routes` table stays empty and
+every analysis returns NO-GO.
+
+#### Correcting the hosted catalogue
+
+`db push --include-seed` only applies the seed when it is also applying migrations.
+With no pending migrations the CLI reports "up to date" and skips the seed entirely
+(observed with CLI v2.117.0), so it is **not** a re-seed command. Because the seed
+is non-idempotent and `routes` is read-only for user roles, repairing a bad or
+stale hosted catalogue means clearing or updating rows first as `postgres` in the
+dashboard SQL editor:
+
+```sql
+delete from public.routes; -- full reload
+-- or a targeted fix:
+-- update public.routes set max_slope_degrees = 28 where name = 'Wolowiec';
+-- delete from public.routes where name = 'Stale Route';
+```
+
+Then re-apply the seed by pasting `supabase/seeds/route_catalogue.sql` into the
+same SQL editor, or by running `npx supabase db push --include-seed` while a
+migration is pending. A bare `db push --include-seed` against an up-to-date
+database will not re-run it.
 
 ### Using a cloud Supabase project instead
 

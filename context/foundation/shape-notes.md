@@ -17,6 +17,7 @@ checkpoint:
       decision: "email + password login; flat role model"
     - topic: "MVP region and data source"
       decision: "Western Tatras, 15-20 routes manually; no external APIs"
+      amended: "2026-11-30 — region widened to Western + High Tatras during impl review of curated-route-catalogue (F1 Option B): five seeded objectives are High Tatras, reached from the same Zakopane trailheads and covered by one avalanche bulletin. Route count and the no-external-APIs decision are unchanged."
     - topic: "route granularity"
       decision: "route assessed as a whole"
     - topic: "equipment rule"
