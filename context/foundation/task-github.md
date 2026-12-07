@@ -6,8 +6,8 @@ source_of_truth: context/foundation/roadmap.md
 milestone: "M-1: Pierwsza bezpieczna rekomendacja end-to-end"
 milestone_number: 1
 created: 2026-11-08
-updated: 2026-11-08
-synced_at: 2026-11-08
+updated: 2026-11-30
+synced_at: 2026-11-30
 ---
 
 # Task Management — GitHub Issues
@@ -52,7 +52,7 @@ without opening it.
 | #                                                                  | Roadmap | Change ID                       | Kind       | Roadmap status | GitHub state            |
 | ------------------------------------------------------------------ | ------- | ------------------------------- | ---------- | -------------- | ----------------------- |
 | [#1](https://github.com/ArturKotarba/10xDevs-SkitourSafe/issues/1) | F-01    | `domain-schema-and-rls`         | foundation | **done**       | CLOSED — `status: done` |
-| [#2](https://github.com/ArturKotarba/10xDevs-SkitourSafe/issues/2) | F-02    | `curated-route-catalogue`       | foundation | proposed       | OPEN — **startable**    |
+| [#2](https://github.com/ArturKotarba/10xDevs-SkitourSafe/issues/2) | F-02    | `curated-route-catalogue`       | foundation | **done**       | CLOSED — `status: done` |
 | [#3](https://github.com/ArturKotarba/10xDevs-SkitourSafe/issues/3) | S-01    | `skier-profile-and-conditions`  | slice      | proposed       | OPEN — **startable**    |
 | [#4](https://github.com/ArturKotarba/10xDevs-SkitourSafe/issues/4) | S-02    | `disclaimer-and-confirmation`   | slice      | proposed       | OPEN — blocked by #3    |
 | [#5](https://github.com/ArturKotarba/10xDevs-SkitourSafe/issues/5) | S-03    | `deterministic-route-match`     | slice      | proposed       | OPEN — blocked by #2,#4 |
@@ -94,27 +94,28 @@ catalogue data (`F-02`).
 
 ## 4. Sync state
 
-GitHub was reconciled with the roadmap on `2026-11-08`. Milestone: **6 open, 1
-closed**.
+GitHub was last reconciled with the roadmap on `2026-11-30`. Milestone: **5 open,
+2 closed**.
 
 Applied:
 
 | Item            | Result                                                                |
 | --------------- | --------------------------------------------------------------------- |
 | Issue #1 (F-01) | closed as completed, `status: ready` → `status: done`, record comment |
-| Issue #2 (F-02) | `status: proposed` → `status: ready`                                  |
+| Issue #2 (F-02) | closed as completed, `status: ready` → `status: done`, record comment |
 | Issue #3 (S-01) | `status: proposed` → `status: ready`                                  |
 | Label           | `status: done` created (`#6e7781`)                                    |
 
-`F-01` archived to `context/archive/2026-11-07-domain-schema-and-rls/`; its
-closure comment links that folder.
+`F-01` archived to `context/archive/2026-11-07-domain-schema-and-rls/` and `F-02`
+to `context/archive/2026-11-30-curated-route-catalogue/`; each closure comment
+links its folder.
 
 Remaining staleness is **in the roadmap, not in GitHub**:
 
 - `## Backlog Handoff` still marks `F-01` as `yes` / "Run `/10x-plan`" (already
-  archived) and `F-02`/`S-01` as `no`, though both are now unblocked.
-- `## At a glance` and the `F-NN`/`S-NN` blocks still show `proposed` for `F-02`
-  and `S-01`; the roadmap's `Status` column is only flipped by `/10x-archive`.
+  archived) and `S-01` as `no`, though it is now unblocked.
+- `## At a glance` and the `S-NN` blocks still show `proposed` for `S-01`; the
+  roadmap's `Status` column is only flipped by `/10x-archive`.
 
 Per the source-of-truth rule these are roadmap edits, not GitHub edits — see §6
 _Promote an item_ for the paired change.

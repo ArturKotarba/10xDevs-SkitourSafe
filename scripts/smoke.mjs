@@ -54,6 +54,21 @@ const steps = [
     { status: 302, location: "/" },
   ],
   ["dashboard renders for signed-in user", () => request("/dashboard"), { status: 200 }],
+  [
+    "profile save persists skier profile",
+    () =>
+      request("/api/profile", {
+        method: "POST",
+        form: {
+          has_abc_gear: "on",
+          terrain_familiarity: "beginner",
+          fitness_level: "beginner",
+          available_time_minutes: "120",
+        },
+      }),
+    { status: 302, location: "/plan?saved=1" },
+  ],
+  ["plan renders for signed-in user", () => request("/plan"), { status: 200 }],
   ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
   ["dashboard redirects after signout", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
 ];

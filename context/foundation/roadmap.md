@@ -43,7 +43,7 @@ Narciarz turystyczny z 1–3 sezonami doświadczenia planuje wyjście wieczorem 
 | ---- | ------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------- | -------- |
 | F-01 | `domain-schema-and-rls`         | (foundation) minimalny schemat domenowy z RLS: profil narciarza, katalog tras, wpisy dziennika            | —             | `## Access Control`, FR-004, FR-005, FR-008                                               | done |
 | F-02 | `curated-route-catalogue`       | (foundation) katalog popularnych tras zaseedowany i gotowy do filtrowania                                  | F-01         | FR-007, `## Business Logic`, `## Non-Goals` (bez automatycznej analizy GIS)               | done |
-| S-01 | `skier-profile-and-conditions`  | zapisać profil narciarza i bieżące warunki w trwałym profilu powiązanym z kontem                           | F-01          | US-01, FR-004, FR-005, FR-001, FR-002                                                     | proposed |
+| S-01 | `skier-profile-and-conditions`  | zapisać profil narciarza i bieżące warunki w trwałym profilu powiązanym z kontem                           | F-01          | US-01, FR-004, FR-005, FR-001, FR-002                                                     | in-progress |
 | S-02 | `disclaimer-and-confirmation`   | zaakceptować zastrzeżenie odpowiedzialności i potwierdzić podsumowanie warunków przed analizą              | S-01          | US-01, FR-006, FR-010, NFR (wyświetlenie wyniku niemożliwe przed akceptacją zastrzeżenia) | proposed |
 | S-03 | `deterministic-route-match`     | uruchomić analizę i zobaczyć trasę dopuszczoną przez twarde filtry albo alert NO-GO                        | S-02, F-02    | US-01, FR-007, NFR (rekomendacja w mniej niż 15 s od wysłania formularza)                 | proposed |
 | S-04 | `ai-justification-and-save`     | odczytać uzasadnienie AI i zapisać wyjście do dziennika (z komunikatem statycznym przy niedostępnym AI)   | S-03          | US-01, FR-007, FR-008, NFR (fallback przy niedostępnym AI), Guardrails (AI nigdy nie odrzuca wyniku filtra) | proposed |
@@ -115,7 +115,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Czy dostępny czas jest polem trwałego profilu, czy wartością podawaną przy każdym wyjściu? PRD wymienia go w profilu, ale semantycznie należy do planowanego wyjścia. — Owner: user. Block: no.
 - **Risk:** `FR-001` i `FR-002` są już pokryte przez baseline (auth startera) i występują w refs wyłącznie dla pełności pokrycia PRD — ten wycinek nie odbudowuje logowania. Główne ryzyko to nadmiar pól: przy celu `speed` formularz ma pozostać krótki i czytelny na telefonie.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-02: Zastrzeżenie odpowiedzialności i potwierdzenie podsumowania
 

@@ -1,9 +1,9 @@
 ---
 change_id: skier-profile-and-conditions
 title: Skier profile and current conditions
-status: new
+status: impl_reviewed
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-07
 archived_at: null
 ---
 

@@ -1,0 +1,42 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Topbar from "@/components/Topbar.astro";
+import ProfileForm from "@/components/profile/ProfileForm";
+import { createClient } from "@/lib/supabase";
+import { getProfile } from "@/lib/services/profile";
+import type { SkierProfileRow } from "@/types";
+
+const error = Astro.url.searchParams.get("error");
+const saved = Astro.url.searchParams.get("saved");
+
+let initialProfile: SkierProfileRow | null = null;
+let serverError: string | null = error;
+
+const supabase = createClient(Astro.request.headers, Astro.cookies);
+const user = Astro.locals.user;
+
+if (!supabase) {
+  serverError ??= "Supabase is not configured";
+} else if (user) {
+  const result = await getProfile(supabase, user.id);
+  if (result.error) {
+    serverError ??= result.error;
+  } else {
+    initialProfile = result.profile;
+  }
+}
+---
+
+<Layout title="Plan an outing">
+  <div class="bg-cosmic flex min-h-screen flex-col items-center justify-center p-4">
+    <div class="w-full max-w-md">
+      <Topbar />
+      <div class="rounded-2xl border border-white/10 bg-white/10 p-8 text-white backdrop-blur-xl">
+        <h1 class="mb-6 bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-center text-2xl font-bold text-transparent">
+          Plan an outing
+        </h1>
+        <ProfileForm initialProfile={initialProfile} serverError={serverError} saved={saved === "1"} client:load />
+      </div>
+    </div>
+  </div>
+</Layout>
